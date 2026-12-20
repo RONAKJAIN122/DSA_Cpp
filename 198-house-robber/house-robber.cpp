@@ -5,18 +5,18 @@ public:
         // dp [2] = max from 2 -> n-1
         //bc 
         int n = nums.size();
-        if(n == 0) return n;
-        if(n == 1) return nums[n-1];
-        vector<int> dp(n , -1);
-        dp[n-1] = nums[n-1];
-        dp[n-2] = max(nums[n-1] , nums[n-2]);
+        if(n == 0) return 0;
+        if(n == 1) return nums[0];
+        
+        int n2 = nums[n-1];
+        int n1 = max(nums[n-1] , nums[n-2]);
+        int res = -1;
 
         for(int i = n-3 ; i >= 0 ; i--){
-            int inc = nums[i] + dp[i+2];
-            int exc = dp[i+1];
-            dp[i] = max(inc,exc);
+            res = max(nums[i] + n2 , n1);
+            n2 = n1;
+            n1 = res;
         }
-
-        return dp[0];
+        return n1;
     }
 };
