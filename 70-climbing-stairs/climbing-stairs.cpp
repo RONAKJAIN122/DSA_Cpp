@@ -1,13 +1,13 @@
 class Solution {
 public:
     int climbStairs(int n) {
-        vector<int> dp(n+1 , -1);
-        return helper(n , dp);
-    }
-private: 
-    int helper(int n , vector<int>& dp){
-        if(n==1 || n==2) return n;
-        if(dp[n] != -1) return dp[n];
-        return dp[n] = helper(n-1,dp) + helper(n-2,dp);
+        int prev0 = 1 , prev1 = 1;
+        int res = -1;
+        for(int i=2 ; i <= n ; ++i){
+            res = prev0 + prev1;
+            prev0 = prev1;
+            prev1 = res;
+        }
+        return prev1;
     }
 };
